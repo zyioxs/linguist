@@ -871,6 +871,16 @@ C++:
   - ".tpp"
   - ".txx"
   language_id: 43
+Tarn:
+  type: programming
+  group: Tarn
+  color: "#4B6BFF"
+  extensions:
+    - ".tn"
+  tm_scope: source.tn
+  ace_mode: text
+  aliases:
+    - tarn
 C-ObjDump:
   type: data
   extensions:
