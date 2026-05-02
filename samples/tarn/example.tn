@@ -1,0 +1,107 @@
+module main
+
+// ----------------------
+// High-level syntax example
+// Demonstrates basic variables and conditional logic
+// ----------------------
+
+fn main() {
+    let x = 64
+
+    if x > 50 {
+        print("Large value")
+    }
+}
+
+// ----------------------
+// State system example
+// Defines a simple Counter state with one field
+// ----------------------
+
+state Counter {
+    value: u64
+}
+
+// Increments the value stored inside a Counter state
+proc increment(c: Counter) -> u64 {
+    return c.value + 1
+}
+
+// ----------------------
+// Even number checker
+// Returns 1 if number is even, otherwise 0
+// Uses repeated subtraction instead of modulo
+// ----------------------
+
+proc is_even(n: u64) -> u64 {
+    let temp: u64 = n
+
+    loop {
+        if (temp < 2) {
+            break
+        }
+        temp = temp - 2
+    }
+
+    if (temp == 0) {
+        return 1
+    }
+
+    return 0
+}
+
+// ----------------------
+// Counts how many numbers from 0..limit are even
+// Demonstrates loops, function calls, and branching
+// ----------------------
+
+proc count_evens(limit: u64) -> u64 {
+    let i: u64 = 0
+    let count: u64 = 0
+
+    loop {
+        if (i == limit) {
+            break
+        }
+
+        if (is_even(i) == 1) {
+            count = count + 1
+        }
+
+        i = i + 1
+    }
+
+    return count
+}
+
+// ----------------------
+// Memory system demo
+// Shows allocation, mutation, and freeing of a pointer
+// ----------------------
+
+proc memory_demo() -> u64 {
+    bound {
+        let p: ptr<u64> = alloc(u64)
+
+        *p = 42  // store value in allocated memory
+
+        free(p)  // prevent memory leak
+    }
+
+    return 0
+}
+
+// ----------------------
+// Program entry point
+// Combines state, logic, and memory demo
+// ----------------------
+
+proc entry() -> u64 {
+    let c: Counter
+    c.value = 0
+
+    let evens = count_evens(10)
+    let mem = memory_demo()
+
+    return evens + mem
+}
